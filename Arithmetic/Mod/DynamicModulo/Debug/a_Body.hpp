@@ -19,7 +19,7 @@ template <int NUM> inline DMods<NUM>& DMods<NUM>::operator-=( const DMods<NUM>& 
 template <int NUM> inline DMods<NUM>& DMods<NUM>::operator*=( const DMods<NUM>& n ) noexcept { if( Constants::g_M > 1 ){ ull m_n_copy = ull( m_n ) * n.m_n , m_d_copy = ull( m_d ) * n.m_d; ull gcd = GCD( m_n_copy , m_d_copy ); assert( gcd != 0 ); m_n = uint( move( ( m_n_copy /= gcd ) %= Constants::g_M ) ); m_d = uint( move( ( m_d_copy /= gcd ) %= Constants::g_M ) ); m_non_negative = m_n == 0 || m_non_negative == n.m_non_negative; } return *this; }
 template <int NUM> inline DMods<NUM>& DMods<NUM>::operator/=( DMods<NUM> n ) { return operator*=( n.Invert() ); }
 template <int NUM> inline DMods<NUM>& DMods<NUM>::PositivePower( ll exponent ) noexcept { DMods<NUM> power{ *this }; exponent--; while( exponent != 0 ){ ( exponent & 1 ) == 1 ? *this *= power : *this; exponent >>= 1; power *= power; } return *this; }
-template <int NUM> inline DMods<NUM>& DMods<NUM>::NonNegativePower( ll exponent ) noexcept { return exponent == 0 ? ( m_n = 1 , *this ) : PositivePower( move( exponent ) ); }
+template <int NUM> inline DMods<NUM>& DMods<NUM>::NonNegativePower( ll exponent ) noexcept { return exponent == 0 ? ( m_n = m_d = 1 , m_non_negative = true , *this ) : PositivePower( move( exponent ) ); }
 template <int NUM> inline DMods<NUM>& DMods<NUM>::operator^=( ll exponent ) { if( exponent < 0 ){ Invert(); exponent *= -1; } return NonNegativePower( move( exponent ) ); }
 
 template <int NUM> inline DMods<NUM>& DMods<NUM>::operator<<=( ll n ) { return *this *= ( n < 0 && -n < int( Constants::g_memory_length ) ) ? TwoPowerInverse( - int( n ) ) : ( n >= 0 && n < int( Constants::g_memory_length ) ) ? TwoPower( int( n ) ) : DMods<NUM>( 2 ) ^= move( n ); }
