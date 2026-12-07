@@ -1,0 +1,7 @@
+#ifdef DEBUG
+  #include "c:/Users/user/Documents/Programming/Mathematics/Algebra/Monoid/Group/DirectSum/Dynamic/a_Body.hpp"
+#else
+TE <TY U,TY GROUP,TY INT>CL DynamicDirectSumGroup:VI PU VirtualGroup<map<INT,U>>,PU PointedSet<map<INT,U>>{PU:GROUP m_G;CO INT* m_p_index;IN DynamicDirectSumGroup(GROUP G,CO INT& index);IN map<INT,U> Transfer(CO map<INT,U>& v);map<INT,U> Product(map<INT,U> v0,CO map<INT,U>& v1);IN map<INT,U> Wrap(CO INT& index,CO U& u)CO NE;};TE <TY GROUP,TY INT> DynamicDirectSumGroup(GROUP,CO INT&)-> DynamicDirectSumGroup<inner_t<GROUP>,GROUP>;
+TE <TY U,TY GROUP,TY INT> IN DynamicDirectSumGroup<U,GROUP>::DynamicDirectSumGroup(GROUP G,CO INT& index):PointedSet<map<INT,U>>(map<INT,U>{}),m_G(MO(G)),m_p_index(&index){ST_AS(is_same_v<inner_t<GROUP>,U>);}TE <TY U,TY GROUP,TY INT> IN map<INT,U> DynamicDirectSumGroup<U,GROUP>::Transfer(CO map<INT,U>& v){map<INT,U> AN = v;for(auto&[i,x]:AN){x = m_G.Inverse(x);}RE AN;}TE <TY U,TY GROUP,TY INT>map<INT,U> DynamicDirectSumGroup<U,GROUP>::Product(map<INT,U> v0,CO map<INT,U>& v1){CO U& one = m_G.One();if(*m_p_index == -1){for(auto&[i,x]:v1){if(x != one){if(v0.count(i)== 0){v0[i]= x;}else{U& y = v0[i];y = m_G.Product(MO(y),x);}}}}else{if(v1.count(*m_p_index)> 0){auto& x = v1.at(*m_p_index);if(x != one){if(v0.count(*m_p_index)== 0){v0[*m_p_index]= x;}else{U& y = v0[*m_p_index];y = m_G.Product(MO(y),x);}}}}RE MO(v0);}TE <TY U,TY GROUP,TY INT> IN map<INT,U> DynamicDirectSumGroup<U,GROUP>::Wrap(CO INT& index,CO U& u)CO NE{map<INT,U> AN{};AN[index]= u;RE AN;}
+#endif
+
