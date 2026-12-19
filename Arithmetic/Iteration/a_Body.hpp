@@ -20,6 +20,8 @@ template <typename T , typename U , typename...Args> inline T Max( T t0 , const 
 template <typename T> inline const T& Min( const vector<T>& f ) { return *min_element( f.begin() , f.end() ); }
 template <typename T , template <typename...> typename SET> inline const T& Min( const SET<T>& f ) { return *f.begin(); }
 template <typename T , typename U , typename...Args> inline T Min( T t0 , const U& t1 , const Args&... args ) { return move( SetMin( t0 , t1 , args... ) ); }
+template <typename T , template <typename...> typename SET> inline T ExtendedMin( const SET<T>& f ) { T answer = -1; for( auto& t : f ){ ExtendedSetMin( answer , t ); } return answer; }
+template <typename T , typename U , typename...Args> inline T ExtendedMin( T t0 , const U& t1 , const Args&... args ) { return move( ExtendedSetMax( t0 , t1 , args... ) ); }
 
 template <typename T , typename UINT>
 T Power( const T& t , const UINT& exponent , T init )
