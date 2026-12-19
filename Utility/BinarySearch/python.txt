@@ -1,0 +1,8 @@
+#f(i)<=v‚Æ‚È‚éÅ‘å‚Ìi in [l,r)‚ğ‹‚ß‚éB‚È‚¯‚ê‚Îl-1‚ğ•Ô‚·B
+def MaxLeq(l,r,f,v):
+	if l>=r or f(l)>v:return l-1
+	while l<r-1:
+		m=(l+r)>>1
+		if f(m)>v:r=m
+		else:l=m
+	return l

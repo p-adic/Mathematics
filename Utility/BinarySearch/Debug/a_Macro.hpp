@@ -30,7 +30,7 @@ constexpr bool reactive =
     while( ANSWER ## _L < ANSWER ## _R ){                               \
       DIFFERENCE_BS = ( EXPRESSION_BS = ( EXPRESSION ) ) - CONST_TARGET_BS; \
       DERR( "ìÒï™íTçıíÜ:" , string{ #ANSWER } + "_L" , "=" , ANSWER ## _L , "<=" , #ANSWER , "=" , ANSWER , "<=" , ANSWER ## _R , "=" , string{ #ANSWER } + "_R" , ":" , #EXPRESSION , "=" , EXPRESSION_BS , DIFFERENCE_BS > 0 ? ">" : DIFFERENCE_BS < 0 ? "<" : "=" , CONST_TARGET_BS , "=" , #CONST_TARGET ); \
-      if( !( INIT_BS || ( ANSWER_LAST < ANSWER ) == ( EXPRESSION_BS_LAST MONOTONICITY EXPRESSION_BS ) ) ){ \
+      if( !( INIT_BS || ( ANSWER_LAST < ANSWER ? EXPRESSION_BS_LAST MONOTONICITY EXPRESSION_BS : EXPRESSION_BS MONOTONICITY EXPRESSION_BS_LAST ) ) ){ \
         DERR( "íPí≤Ç≈Ç»Ç¢Ç©ÅAíPí≤ëùâ¡ê´Ç∆íPí≤å∏è≠ê´ÇãtÇ…ÇµÇƒÇµÇ‹Ç¡ÇƒÇ¢Ç‹Ç∑ÅB" ); \
         abort();                                                        \
       }                                                                 \
@@ -68,12 +68,12 @@ constexpr bool reactive =
   }									\
 
 // íPí≤ëùâ¡ÇÃéûÇ…EXPRESSION >= CONST_TARGETÇÃç≈è¨âÇäiî[ÅB
-#define MIN_GEQ( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , CONST_TARGET ) BS( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , >= , CONST_TARGET , < , >= , ANSWER , ANSWER + 1 , Mid( ANSWER ## _L , ANSWER ## _R ) , ( MAXIMUM ) + 1 )
+#define MIN_GEQ( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , CONST_TARGET ) BS( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , >= , CONST_TARGET , <= , >= , ANSWER , ANSWER + 1 , Mid( ANSWER ## _L , ANSWER ## _R ) , ( MAXIMUM ) + 1 )
 // íPí≤ëùâ¡ÇÃéûÇ…EXPRESSION <= CONST_TARGETÇÃç≈ëÂâÇäiî[ÅB
-#define MAX_LEQ( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , CONST_TARGET ) BS( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , <= , CONST_TARGET , < , > , ANSWER - 1 , ANSWER , Mid( ANSWER ## _L + 1 , ANSWER ## _R ) , ( MINIMUM ) - 1 )
+#define MAX_LEQ( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , CONST_TARGET ) BS( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , <= , CONST_TARGET , <= , > , ANSWER - 1 , ANSWER , Mid( ANSWER ## _L + 1 , ANSWER ## _R ) , ( MINIMUM ) - 1 )
 // íPí≤å∏è≠ÇÃéûÇ…EXPRESSION >= CONST_TARGETÇÃç≈ëÂâÇäiî[ÅB
-#define MAX_GEQ( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , CONST_TARGET ) BS( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , >= , CONST_TARGET , > , < , ANSWER - 1 , ANSWER , Mid( ANSWER ## _L + 1 , ANSWER ## _R ) , ( MINIMUM ) - 1 )
+#define MAX_GEQ( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , CONST_TARGET ) BS( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , >= , CONST_TARGET , >= , < , ANSWER - 1 , ANSWER , Mid( ANSWER ## _L + 1 , ANSWER ## _R ) , ( MINIMUM ) - 1 )
 // íPí≤å∏è≠ÇÃéûÇ…EXPRESSION <= CONST_TARGETÇÃç≈è¨âÇäiî[ÅB
-#define MIN_LEQ( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , CONST_TARGET ) BS( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , <= , CONST_TARGET , > , <= , ANSWER , ANSWER + 1 , Mid( ANSWER ## _L , ANSWER ## _R ) , ( MAXIMUM ) + 1 )
+#define MIN_LEQ( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , CONST_TARGET ) BS( ANSWER , MINIMUM , MAXIMUM , EXPRESSION , <= , CONST_TARGET , >= , <= , ANSWER , ANSWER + 1 , Mid( ANSWER ## _L , ANSWER ## _R ) , ( MAXIMUM ) + 1 )
 #endif
 
